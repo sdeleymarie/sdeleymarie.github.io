@@ -1,6 +1,6 @@
 @import url("fontawesome-all.min.css");
 @import url("https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap");
 
@@ -1930,7 +1930,7 @@ input, select, textarea {
 	.main .container .content p {
 		hyphens: auto;
 		-webkit-hyphens: auto;
-		text-align: justify;
+		text-align: left;
 	}
 
 	header p {
@@ -2485,7 +2485,7 @@ input, select, textarea {
 				flex: 1 1 auto;
 				hyphens: auto;
 				margin: 1em 0 1.5em 0;
-				text-align: justify;
+				text-align: left;
 			}
 
 			ul.icons-list li .button {
@@ -3930,13 +3930,35 @@ input, select, textarea {
 
 /* Contact page: larger round Send button */
 
+	/* Send button: same look as the burger menu panel */
+
 	button.round-button.send-button {
-		font-size: 0.8em;
-		height: 5.6em;
-		letter-spacing: 0.1em;
-		padding-left: 0.1em;
-		width: 5.6em;
+		background-color: #16262b;
+		border: 1px solid rgba(255, 255, 255, 0.14);
+		border-radius: 6px;
+		color: #e4ddd2 !important;
+		font-family: 'DM Sans', Roboto, sans-serif;
+		font-size: 0.75em;
+		font-weight: 400;
+		height: auto;
+		letter-spacing: 0.2em;
+		line-height: 1.25em;
+		margin-top: 1em;
+		padding: 1em 1.4em 1em 1.6em;
+		text-transform: uppercase;
+		width: auto;
 	}
+
+		button.round-button.send-button:hover,
+		button.round-button.send-button:focus-visible {
+			background-color: #16262b;
+			color: var(--accent-text) !important;
+		}
+
+		button.round-button.send-button:disabled {
+			cursor: default;
+			opacity: 0.6;
+		}
 
 /* Blog */
 
@@ -3982,8 +4004,10 @@ input, select, textarea {
 			border-bottom: 0;
 			color: #e4ddd2 !important;
 			display: inline-block;
-			font-size: 1.25em;
+			font-family: 'Cormorant Garamond', Georgia, serif;
+			font-size: 1.65em;
 			font-weight: 400;
+			line-height: 1.2em;
 			text-decoration: none;
 		}
 
@@ -4034,7 +4058,7 @@ input, select, textarea {
 
 		.burger-button:hover span,
 		.burger-button.is-open span {
-			border-top-color: var(--accent);
+			border-top-color: #4d8fa0;
 		}
 
 	.burger-panel {
@@ -4101,37 +4125,42 @@ input, select, textarea {
 
 	body.blog-article h3.post-subtitle {
 		color: var(--accent-soft);
-		font-size: 1.2em;
-		font-weight: 500;
-		line-height: 1.3em;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1.65em;
+		font-weight: 400;
+		line-height: 1.2em;
 		margin: 2em 0 0.6em 0;
 		text-align: left;
 	}
 
 /* Blog: deck, deeper headings, lists, rules, references */
 
-	body.blog-article p.post-deck {
+	body.blog-article .main .container .content p.post-deck {
 		color: rgba(228, 221, 210, 0.8);
-		font-size: 1.05em;
-		line-height: 1.5em;
-		margin: 0 0 0.8em 0;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1.4em;
+		font-weight: 400;
+		line-height: 1.3em;
+		margin: 0 0 0.6em 0;
 	}
 
 	body.blog-article h4.post-subheading {
 		color: var(--accent-softer);
-		font-size: 1.05em;
-		font-weight: 500;
-		line-height: 1.3em;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1.4em;
+		font-weight: 400;
+		line-height: 1.2em;
 		margin: 1.8em 0 0.5em 0;
 		text-align: left;
 	}
 
 	body.blog-article h5.post-subsubheading {
 		color: var(--accent-softer);
-		font-size: 0.95em;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1.25em;
 		font-style: italic;
-		font-weight: 500;
-		line-height: 1.3em;
+		font-weight: 400;
+		line-height: 1.2em;
 		margin: 1.5em 0 0.4em 0;
 		text-align: left;
 	}
@@ -4186,7 +4215,7 @@ input, select, textarea {
 /* Blog article: "Back to blog" above the title */
 
 	body.blog-article a.back-top {
-		margin: 0 0 3.4em 0;
+		margin: 0 0 2.4em 0;
 	}
 
 
@@ -4238,7 +4267,7 @@ input, select, textarea {
 /* "Back to ..." link above the title of every page */
 
 	a.back-top {
-		margin: 0 0 3.4em 0;
+		margin: 0 0 2.4em 0;
 	}
 
 	body.contact-page .main .container .content p.contact-intro {
@@ -4296,7 +4325,7 @@ input, select, textarea {
 
 	#header header h1 {
 		font-family: 'Cormorant Garamond', Georgia, serif;
-		font-size: 2.75em;
+		font-size: 2.48em;
 		font-weight: 300;
 	}
 
@@ -4310,5 +4339,42 @@ input, select, textarea {
 /* Pages without a link above the title: keep the title at the same height as on blog articles */
 
 	body.about-page .main .container .content > header.major:first-child {
-		padding-top: 4.13em;
+		padding-top: 3.4em;
+	}
+
+/* Research page: years in the publication lists, in the accent colour */
+
+	body.has-publications ul.publications .pub-year {
+		color: var(--accent);
+	}
+
+/* Blog list: summary under each title */
+
+	body.blog-page .main .container .content ul.blog-list li p {
+		color: #8a9e9a;
+	}
+
+/* "Back to blog" links and the name at the top of each page: teal on hover */
+
+	a.site-name.back-link:hover,
+	a.site-name:not(.back-link):hover {
+		color: #4d8fa0 !important;
+	}
+
+/* Muted note (e.g. spoiler warning) */
+
+	body.blog-article .main .container .content p.post-note-muted {
+		color: #8a9e9a;
+	}
+
+/* About, Research and Photography: text justified on both sides */
+
+	body.justify-text .main .container .content p {
+		text-align: justify;
+	}
+
+/* Part of a note in a muted colour */
+
+	body.blog-article p.post-note .note-muted {
+		color: #8a9e9a;
 	}
