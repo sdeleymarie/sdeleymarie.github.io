@@ -3261,6 +3261,7 @@ input, select, textarea {
 		body.about-page .main .container {
 			background: none;
 			box-shadow: none;
+			padding-bottom: 7em;
 			padding-top: 1.25em;
 			box-sizing: border-box;
 			min-height: 100vh;
