@@ -4223,11 +4223,11 @@ input, select, textarea {
 /* Blog: note for articles published in a journal, and numbered references */
 
 	body.blog-article p.post-note {
-		border-left: 2px solid var(--accent);
 		font-size: 0.85em;
 		line-height: 1.6em;
 		margin: 0 0 2em 0;
-		padding: 0.2em 0 0.2em 1em;
+		padding: 0.2em 0 0.2em calc(1em + 2px);
+		position: relative;
 	}
 
 	body.blog-article sup.fn {
@@ -4315,11 +4315,11 @@ input, select, textarea {
 /* Photo page: notice (same style as the notes in blog articles) */
 
 	body.photo-page p.post-note {
-		border-left: 2px solid var(--accent);
 		font-size: 0.85em;
 		line-height: 1.6em;
 		margin: 0 0 2em 0;
-		padding: 0.2em 0 0.2em 1em;
+		padding: 0.2em 0 0.2em calc(1em + 2px);
+		position: relative;
 	}
 
 /* Headings in Cormorant Garamond: 300 for the main name, 400 for page titles */
@@ -4423,4 +4423,99 @@ input, select, textarea {
 
 	.accent-word {
 		color: var(--accent-text);
+	}
+
+/* Photo page: "Gallery coming soon" in a muted colour */
+
+	body.photo-page .main .container .content p.post-note {
+		color: #8a9e9a;
+	}
+
+/* Subtle animation of the line under the titles, once when the page opens.
+   Home page: the line grows from its middle. Other pages: it grows from the left. */
+
+	@keyframes line-grow {
+		from { transform: scaleX(0); }
+		to   { transform: scaleX(1); }
+	}
+
+	#header header h1:after {
+		animation: line-grow 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.25s both;
+		transform-origin: center;
+	}
+
+	header.major h2:after {
+		animation: line-grow 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.25s both;
+		transform-origin: left;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+
+		#header header h1:after,
+		header.major h2:after {
+			animation: none;
+		}
+
+	}
+
+/* Portrait photo inside the text column (About) */
+
+	.portrait {
+		margin: 0 0 2.2em 0;
+	}
+
+		.portrait img {
+			border: 1px solid rgba(255, 255, 255, 0.14);
+			border-radius: 6px;
+			display: block;
+			height: auto;
+			width: 100%;
+		}
+
+/* The vertical accent bar of the notes is drawn separately so it can be animated:
+   it unfolds from its centre, up and down, when the page opens. */
+
+	@keyframes bar-grow {
+		from { transform: scaleY(0); }
+		to   { transform: scaleY(1); }
+	}
+
+	body.blog-article p.post-note:before,
+	body.photo-page p.post-note:before {
+		animation: bar-grow 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.25s both;
+		background: var(--accent);
+		bottom: 0;
+		content: '';
+		left: 0;
+		position: absolute;
+		top: 0;
+		transform-origin: center;
+		width: 2px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+
+		body.blog-article p.post-note:before,
+		body.photo-page p.post-note:before {
+			animation: none;
+		}
+
+	}
+
+/* Blog: a bit more space above the note that follows the last paragraph */
+
+	body.blog-article.tight-paragraphs p.post-note.post-note-bottom {
+		margin-top: 3em;
+	}
+
+/* Home: small terracotta dot between the tagline and the menu */
+
+	body.home-page #header p.home-dot {
+		background: var(--accent);
+		border-radius: 50%;
+		font-size: 0;
+		height: 5px;
+		line-height: 0;
+		margin: 36px auto -16px auto;
+		width: 5px;
 	}

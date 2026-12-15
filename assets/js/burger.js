@@ -7,7 +7,7 @@
 		['Home', 'index.html'],
 		['About', 'about.html'],
 		['Research', 'research.html'],
-		['Workshops', 'workshops.html'],
+		['Facilitation', 'workshops.html'],
 		['Blog', 'blogmain.html'],
 		['Photo', 'photo.html'],
 		['Contact', 'contact.html']
