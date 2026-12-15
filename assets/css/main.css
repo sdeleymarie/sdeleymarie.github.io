@@ -4379,3 +4379,17 @@ input, select, textarea {
 	body.blog-article p.post-note .note-muted {
 		color: #8a9e9a;
 	}
+
+/* Small screens: the tagline goes under the name so it never runs into the burger menu */
+
+	@media screen and (max-width: 480px) {
+
+		a.site-name .site-sep {
+			display: none;
+		}
+
+		a.site-name .site-tagline {
+			display: block;
+		}
+
+	}
